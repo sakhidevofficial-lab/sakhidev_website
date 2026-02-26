@@ -1,26 +1,120 @@
 @import "tailwindcss";
 
+@theme {
+  --color-brand-blue: #2563eb;
+  --color-slate-900: #0f172a;
+  --color-slate-600: #475569;
+  --color-slate-500: #64748b;
+}
+
+/* 
+  REFINED VALENCE CAPITAL - GLOBAL DESIGN SYSTEM 
+  FORCED LIGHT MODE, NEUTRAL CONTENT, SOLID BLACK BUTTONS
+*/
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Forced Light Theme Variables */
+  --background: #ffffff !important;
+  --foreground: #0f172a !important;
+  --card: #ffffff !important;
+  --card-foreground: #0f172a !important;
+  --popover: #ffffff !important;
+  --popover-foreground: #0f172a !important;
+  --primary: #000000 !important;
+  /* Solid Black for Primary Actions */
+  --primary-foreground: #ffffff !important;
+  --secondary: #f1f5f9 !important;
+  --secondary-foreground: #475569 !important;
+  --muted: #f8fafc !important;
+  --muted-foreground: #64748b !important;
+  --accent: #f1f5f9 !important;
+  --accent-foreground: #0f172a !important;
+  --border: #e2e8f0 !important;
+  --input: #e2e8f0 !important;
+  --ring: #0f172a !important;
+
+  color-scheme: light !important;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* GLOBAL RESET & DARK MODE ERADICATION */
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Disable dark mode detection */
+@utility dark {
+  display: contents !important;
+}
+
+/* COLOR AUDIT: Replace Pure Black #000000 (except buttons) with Dark Slate/Neutral Grey */
+.text-black:not(button *) {
+  color: #475569 !important;
+  /* Medium-grey for readability */
+}
+
+.bg-black:not(button):not(.bg-primary) {
+  background-color: #475569 !important;
+}
+
+/* Forced transparency for sections defaulting to white on scroll transition */
+section {
+  background-color: #ffffff !important;
+  transition: background-color 0.8s ease-in-out;
+}
+
+/* PRIMARY BUTTON RE-DESIGN (Solid Black) */
+button.bg-blue-600,
+button.bg-slate-900,
+a[class*="bg-blue-600"],
+a[class*="bg-slate-900"],
+.bg-primary {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+button.bg-blue-600:hover,
+a[class*="bg-blue-600"]:hover {
+  background-color: #1a1a1a !important;
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* NAVBAR DESIGN (Valence Sync) */
+.nav-link {
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #2563eb !important;
+  /* Accent blue hover */
+}
+
+/* GLASSMORPHISM - Global Utility */
+.glass-panel {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background-color: rgba(255, 255, 255, 0.8) !important;
+  border: 1px solid rgba(15, 23, 42, 0.05);
+}
+
+/* Typography refinements for Valence */
+h1,
+h2,
+h3 {
+  letter-spacing: -0.04em !important;
+}
+
+/* Scrollbar tweaks */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 10px;
 }
